@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: geu-cse
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: geu-bio
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: geu-me
+---
+# ResourceQuota for geu-cse (start with 0 GPUs; rotation CronJob will set it to 40 for active ns)
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: geu-cse
+spec:
+  hard:
+    #requests.nvidia.com/gpu: "0"
+    limits.cpu: "4" #224
+    limits.memory: 50Gi
+---
+# ResourceQuota for geu-bio
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: geu-bio
+spec:
+  hard:
+    #requests.nvidia.com/gpu: "0"
+    limits.cpu: "4" #224
+    limits.memory: 50Gi
+---
+# ResourceQuota for geu-me
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: gpu-quota
+  namespace: geu-me
+spec:
+  hard:
+    #requests.nvidia.com/gpu: "0"
+    limits.cpu: "4" #224
+    limits.memory: 50Gi
